@@ -470,6 +470,122 @@ body {
     transform: scale(0.98);
 }
 
+/* Webhook Settings Section */
+.webhook-settings {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+}
+
+.settings-toggle-btn {
+    width: 100%;
+    background: var(--neutral-50);
+    border: 1.5px solid var(--neutral-300);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--neutral-700);
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.settings-toggle-btn:hover {
+    background: var(--neutral-100);
+    color: var(--neutral-900);
+    border-color: var(--neutral-500);
+}
+
+.settings-toggle-btn svg:first-child {
+    color: var(--primary-indigo);
+}
+
+.settings-toggle-btn .chevron-icon {
+    margin-left: auto;
+    transition: transform var(--transition-normal);
+}
+
+.settings-toggle-btn.is-open .chevron-icon {
+    transform: rotate(180deg);
+}
+
+.settings-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--transition-normal), opacity var(--transition-normal), margin-top var(--transition-normal);
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+}
+
+.settings-panel > div {
+    min-height: 0;
+}
+
+.settings-panel.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 16px;
+}
+
+.field-help {
+    font-size: 0.775rem;
+    color: var(--neutral-500);
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+/* Spinner for submit button loading state */
+.submit-button.is-loading {
+    pointer-events: none;
+    background: var(--primary-gradient-hover);
+    color: transparent !important;
+}
+
+.submit-button.is-loading span {
+    opacity: 0;
+}
+
+.submit-button.is-loading .btn-arrow {
+    display: none;
+}
+
+.submit-button.is-loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--white);
+    animation: spin 0.8s linear infinite;
+    left: calc(50% - 10px);
+    top: calc(50% - 10px);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Modal Error State */
+.modal-icon-error {
+    width: 72px;
+    height: 72px;
+    background-color: var(--error-bg);
+    color: var(--error-rose);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 24px auto;
+    box-shadow: 0 0 0 8px rgba(244, 63, 94, 0.08);
+}
+
 /* Responsive Styles */
 @media (max-width: 576px) {
     body {
